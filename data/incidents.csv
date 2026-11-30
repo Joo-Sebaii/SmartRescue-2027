@@ -1,0 +1,2 @@
+incidentId,description,incidentType,severity,numberOfPatients,status,reportedAt,reporterId,reporterName,reporterPhone,locationId,address,city,latitude,longitude,ambulanceId
+SU5DLTAwMDE=,Um9hZCBhY2NpZGVudCBpbnZvbHZpbmcgbXVsdGlwbGUgcGF0aWVudHM=,ROAD_ACCIDENT,HIGH,2,CLOSED,2026-11-30T22:56:32.736178,UkVQLTAwMQ==,QWhtZWQgTW9oYW1lZA==,MDEwMTIzNDU2Nzg=,TE9DLTAwMQ==,VGFocmlyIFNxdWFyZQ==,Q2Fpcm8=,30.0444,31.2357,QU1CLTAwMQ==

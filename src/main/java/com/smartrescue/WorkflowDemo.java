@@ -1,5 +1,6 @@
 package com.smartrescue;
 
+import com.smartrescue.exception.DataPersistenceException;
 import com.smartrescue.model.*;
 import com.smartrescue.service.*;
 
@@ -160,7 +161,7 @@ public class WorkflowDemo {
             } else {
                 System.out.println(
                         "Incident cannot be resolved: "
-                        + "not all patients were transferred."
+                                + "not all patients were transferred."
                 );
             }
 
@@ -174,7 +175,25 @@ public class WorkflowDemo {
             System.out.println("[9] Incident closed: "
                     + incident.getStatus());
 
-            // 17. Final summary
+            // 17. Phase 4: Data persistence
+            SCERSPersistenceService persistenceService =
+                    new SCERSPersistenceService();
+
+            try {
+                persistenceService.saveAll(
+                        emergencyService.getAllIncidents(),
+                        dispatchService.getAllAmbulances(),
+                        hospitalService.getAllHospitals()
+                );
+
+                System.out.println("[10] Data persistence completed.");
+
+            } catch (DataPersistenceException e) {
+                System.err.println("Persistence error: " + e.getMessage());
+                e.printStackTrace();
+            }
+
+            // 18. Final summary
             System.out.println("\n========== FINAL SUMMARY ==========");
 
             System.out.println("Incident ID: "

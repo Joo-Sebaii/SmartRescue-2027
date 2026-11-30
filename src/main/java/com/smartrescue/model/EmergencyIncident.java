@@ -162,4 +162,11 @@ public class EmergencyIncident {
                 ", reportedAt=" + reportedAt +
                 '}';
     }
+    public void setStatus(IncidentStatus status) {
+         this.status = status;
+        }
+
+    public void setReportedAt(LocalDateTime reportedAt) {
+         this.reportedAt = reportedAt;
+        }
 }
