@@ -2,7 +2,7 @@ package com.smartrescue.service;
 
 import com.smartrescue.model.Hospital;
 import com.smartrescue.exception.HospitalNotSuitableException;
-
+import com.smartrescue.exception.DuplicateResourceException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,16 +15,25 @@ public class HospitalAttendanceService {
     }
 
     // Register a hospital
-    public void addHospital(Hospital hospital) {
+    public void addHospital(Hospital hospital)
+        throws DuplicateResourceException {
 
-        if (hospital == null) {
-            throw new IllegalArgumentException(
-                "Hospital cannot be null."
-            );
-        }
-
-        hospitals.add(hospital);
+    if (hospital == null) {
+        throw new IllegalArgumentException(
+                "Hospital cannot be null.");
     }
+
+    boolean duplicate = hospitals.stream().anyMatch(existing ->
+            existing.getHospitalId().equals(hospital.getHospitalId())
+    );
+
+    if (duplicate) {
+        throw new DuplicateResourceException(
+                "Hospital ID already exists.");
+    }
+
+    hospitals.add(hospital);
+}
 
     // Check whether a hospital can receive the patients
     public boolean checkHospitalCapacity(

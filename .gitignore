@@ -26,3 +26,5 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+# Local run files
+/run

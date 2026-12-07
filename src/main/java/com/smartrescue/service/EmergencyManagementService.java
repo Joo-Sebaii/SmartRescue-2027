@@ -3,7 +3,7 @@ package com.smartrescue.service;
 import com.smartrescue.model.EmergencyIncident;
 import com.smartrescue.exception.DuplicateIncidentException;
 import com.smartrescue.exception.InvalidStatusTransitionException;
-
+import com.smartrescue.exception.HospitalNotSuitableException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -60,11 +60,25 @@ public class EmergencyManagementService {
 
     // Resolve an incident
     public void resolveIncident(String incidentId)
-            throws InvalidStatusTransitionException {
+        throws InvalidStatusTransitionException {
 
-        EmergencyIncident incident = findIncident(incidentId);
-        incident.resolveIncident();
+    EmergencyIncident incident = findIncident(incidentId);
+
+    int totalPatients = incident.getNumberOfPatients();
+
+    int transferredPatients = incident.getPatientTransfers()
+            .stream()
+            .mapToInt(transfer -> transfer.getNumberOfPatients())
+            .sum();
+
+    if (transferredPatients < totalPatients) {
+        throw new InvalidStatusTransitionException(
+                "Cannot resolve incident before all patients are transferred."
+        );
     }
+
+    incident.resolveIncident();
+}
 
     // Close an incident
     public void closeIncident(String incidentId)
@@ -72,6 +86,9 @@ public class EmergencyManagementService {
 
         EmergencyIncident incident = findIncident(incidentId);
         incident.closeIncident();
+        if (incident.getAmbulance() != null) {
+    incident.getAmbulance().markAvailable();
+}
     }
 
     // Return all registered incidents

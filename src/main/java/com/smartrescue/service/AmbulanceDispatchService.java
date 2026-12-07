@@ -6,7 +6,7 @@ import com.smartrescue.model.EmergencyIncident;
 import com.smartrescue.model.IncidentStatus;
 import com.smartrescue.exception.AmbulanceNotAvailableException;
 import com.smartrescue.exception.InvalidStatusTransitionException;
-
+import com.smartrescue.exception.DuplicateResourceException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,16 +19,27 @@ public class AmbulanceDispatchService {
     }
 
     // Register an ambulance
-    public void addAmbulance(Ambulance ambulance) {
+    public void addAmbulance(Ambulance ambulance)
+        throws DuplicateResourceException {
 
-        if (ambulance == null) {
-            throw new IllegalArgumentException(
-                "Ambulance cannot be null."
-            );
-        }
-
-        ambulances.add(ambulance);
+    if (ambulance == null) {
+        throw new IllegalArgumentException(
+                "Ambulance cannot be null.");
     }
+
+    boolean duplicate = ambulances.stream().anyMatch(existing ->
+            existing.getAmbulanceId().equals(ambulance.getAmbulanceId())
+            || existing.getRegistrationNumber()
+                    .equalsIgnoreCase(ambulance.getRegistrationNumber())
+    );
+
+    if (duplicate) {
+        throw new DuplicateResourceException(
+                "Ambulance ID or registration number already exists.");
+    }
+
+    ambulances.add(ambulance);
+}
 
     // Find the first available ambulance
     public Ambulance findAvailableAmbulance() {

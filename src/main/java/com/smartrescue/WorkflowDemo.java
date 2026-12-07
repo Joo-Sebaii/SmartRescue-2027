@@ -3,12 +3,12 @@ package com.smartrescue;
 import com.smartrescue.exception.DataPersistenceException;
 import com.smartrescue.model.*;
 import com.smartrescue.service.*;
-
+import com.smartrescue.exception.DuplicateResourceException;
 import java.util.List;
 
 public class WorkflowDemo {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
 
         System.out.println("======================================");
         System.out.println("   SMART CITY EMERGENCY RESPONSE");
@@ -170,7 +170,7 @@ public class WorkflowDemo {
                     incident.getIncidentId()
             );
 
-            ambulance.markAvailable();
+            
 
             System.out.println("[9] Incident closed: "
                     + incident.getStatus());
